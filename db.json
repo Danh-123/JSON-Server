@@ -1,9 +1,661 @@
 {
-  "posts": [
-    { "id": 1, "title": "json-server", "author": "typicode" }
+  "users": [
+    {
+      "id": "usr-admin-1",
+      "name": "Quan tri VIO",
+      "email": "admin@viohotel.com",
+      "password": "vio123456",
+      "role": "admin"
+    },
+    {
+      "id": "usr-rec-1",
+      "name": "Le Tan Truong",
+      "email": "reception@viohotel.com",
+      "password": "frontdesk123",
+      "role": "admin"
+    },
+    {
+      "id": "usr-guest-1",
+      "name": "Nguyen Minh An",
+      "email": "minhan@guestmail.vn",
+      "password": "guest123456",
+      "role": "user"
+    },
+    {
+      "id": "usr-guest-2",
+      "name": "Tran Hai Dang",
+      "email": "haidang@guestmail.vn",
+      "password": "guest123456",
+      "role": "user"
+    },
+    {
+      "id": "usr-guest-3",
+      "name": "Le Thu Ha",
+      "email": "thuha@guestmail.vn",
+      "password": "guest123456",
+      "role": "user"
+    }
   ],
-  "comments": [
-    { "id": 1, "body": "some comment", "postId": 1 }
+  "auth_accounts": [
+    {
+      "id": "acc-1",
+      "userId": "usr-admin-1",
+      "email": "admin@viohotel.com",
+      "password": "vio123456",
+      "provider": "credentials",
+      "active": true
+    },
+    {
+      "id": "acc-2",
+      "userId": "usr-admin-1",
+      "email": "admin@aurelia.com",
+      "password": "aurelia123",
+      "provider": "credentials",
+      "active": true
+    },
+    {
+      "id": "acc-3",
+      "userId": "usr-guest-1",
+      "email": "guest@viohotel.com",
+      "password": "vio123456",
+      "provider": "credentials",
+      "active": true
+    },
+    {
+      "id": "acc-4",
+      "userId": "usr-guest-1",
+      "email": "user@aurelia.com",
+      "password": "aurelia123",
+      "provider": "credentials",
+      "active": true
+    }
   ],
-  "profile": { "name": "typicode" }
+  "hotels": [
+    {
+      "id": "vio-bay",
+      "name": "VIO Bay Retreat",
+      "location": "Vinh Nam",
+      "description": "Khu nghi duong sat bien voi khong gian tinh va rieng tu.",
+      "rating": 4.8
+    },
+    {
+      "id": "vio-city",
+      "name": "VIO City House",
+      "location": "Trung tam thanh pho",
+      "description": "Khach san boutique gan khu am thuc va nghe thuat.",
+      "rating": 4.6
+    }
+  ],
+  "rooms": [
+    {
+      "id": "ocean-suite",
+      "hotelId": "vio-bay",
+      "name": "Suite Huong bien",
+      "type": "Suite",
+      "price": 4800000,
+      "priceFrom": "Tu 4.800.000 VND / dem",
+      "basePriceVnd": 4800000,
+      "status": "occupied",
+      "image": "https://images.unsplash.com/photo-1611892440504-42a792e54d66?auto=format&fit=crop&w=1200&q=80",
+      "description": "Ban cong rieng, tong mau cat va go soi, tam nhin vinh.",
+      "featured": true,
+      "capacity": 3,
+      "beds": 1,
+      "size": "72 m2",
+      "view": "Toan canh vinh"
+    },
+    {
+      "id": "garden-villa",
+      "hotelId": "vio-bay",
+      "name": "Villa Vuon",
+      "type": "Villa",
+      "price": 8200000,
+      "priceFrom": "Tu 8.200.000 VND / dem",
+      "basePriceVnd": 8200000,
+      "status": "occupied",
+      "image": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
+      "description": "Khong gian hai phong ngu, ho boi rieng va sanh tiep khach.",
+      "featured": true,
+      "capacity": 6,
+      "beds": 2,
+      "size": "180 m2",
+      "view": "Vuon va ho boi rieng"
+    },
+    {
+      "id": "sky-penthouse",
+      "hotelId": "vio-city",
+      "name": "Penthouse Troi",
+      "type": "Penthouse",
+      "price": 12500000,
+      "priceFrom": "Tu 12.500.000 VND / dem",
+      "basePriceVnd": 12500000,
+      "status": "reserved",
+      "image": "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=80",
+      "description": "Tang cao nhat, kinh toan canh va phong tam da cam thach.",
+      "featured": true,
+      "capacity": 4,
+      "beds": 1,
+      "size": "220 m2",
+      "view": "Panorama bien va do thi"
+    },
+    {
+      "id": "garden-deluxe",
+      "hotelId": "vio-bay",
+      "name": "Deluxe Vuon",
+      "type": "Deluxe",
+      "price": 3200000,
+      "priceFrom": "Tu 3.200.000 VND / dem",
+      "basePriceVnd": 3200000,
+      "status": "available",
+      "image": "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80",
+      "description": "Yen tinh, loi di rieng toi khu vuon nhiet doi.",
+      "capacity": 2,
+      "beds": 1,
+      "size": "42 m2",
+      "view": "Vuon nhiet doi"
+    },
+    {
+      "id": "harbour",
+      "hotelId": "vio-city",
+      "name": "Phong Cang",
+      "type": "Standard",
+      "price": 2900000,
+      "priceFrom": "Tu 2.900.000 VND / dem",
+      "basePriceVnd": 2900000,
+      "status": "maintenance",
+      "image": "https://images.unsplash.com/photo-1596394516093-501dd68f7578?auto=format&fit=crop&w=1200&q=80",
+      "description": "Tam nhin cang den, ly tuong cho ky nghi ngan ngay.",
+      "capacity": 2,
+      "beds": 1,
+      "size": "38 m2",
+      "view": "Cang va thanh pho"
+    },
+    {
+      "id": "studio",
+      "hotelId": "vio-city",
+      "name": "Studio Signature",
+      "type": "Studio",
+      "price": 2400000,
+      "priceFrom": "Tu 2.400.000 VND / dem",
+      "basePriceVnd": 2400000,
+      "status": "available",
+      "image": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80",
+      "description": "Mo rong, bep nho va ban lam viec.",
+      "capacity": 2,
+      "beds": 1,
+      "size": "45 m2",
+      "view": "Vuon / thanh pho"
+    }
+  ],
+  "room_details": [
+    {
+      "id": "rd-1",
+      "roomId": "ocean-suite",
+      "tagline": "Anh sang buoi som tren vinh",
+      "experienceTitle": "Thiet ke cho su tinh lang",
+      "experienceBody": "Moi chi tiet duoc chon de giam tieng on va tang khoang trong cam giac."
+    },
+    {
+      "id": "rd-2",
+      "roomId": "garden-villa",
+      "tagline": "Nha rieng giua vuon nhiet doi",
+      "experienceTitle": "Khong gian mo, nhip cham",
+      "experienceBody": "Ket noi trong ngoai bang loi di lat da va mai hien rong."
+    },
+    {
+      "id": "rd-3",
+      "roomId": "sky-penthouse",
+      "tagline": "Tang cao nhat voi tam nhin 270 do",
+      "experienceTitle": "Tren dinh thanh pho",
+      "experienceBody": "Ranh gioi giua rieng tu va panorama bien mat."
+    }
+  ],
+  "room_gallery": [
+    {
+      "id": "rg-1",
+      "roomId": "ocean-suite",
+      "image": "https://images.unsplash.com/photo-1611892440504-42a792e54d66?auto=format&fit=crop&w=2000&q=80",
+      "sortOrder": 1
+    },
+    {
+      "id": "rg-2",
+      "roomId": "ocean-suite",
+      "image": "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=2000&q=80",
+      "sortOrder": 2
+    },
+    {
+      "id": "rg-3",
+      "roomId": "garden-villa",
+      "image": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=2000&q=80",
+      "sortOrder": 1
+    },
+    {
+      "id": "rg-4",
+      "roomId": "sky-penthouse",
+      "image": "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=2000&q=80",
+      "sortOrder": 1
+    }
+  ],
+  "room_amenities": [
+    {
+      "id": "ra-1",
+      "roomId": "ocean-suite",
+      "label": "Ban cong rieng"
+    },
+    {
+      "id": "ra-2",
+      "roomId": "ocean-suite",
+      "label": "Bon tam va voi sen mua"
+    },
+    {
+      "id": "ra-3",
+      "roomId": "garden-villa",
+      "label": "Ho boi rieng"
+    },
+    {
+      "id": "ra-4",
+      "roomId": "garden-villa",
+      "label": "Bep va phong an"
+    },
+    {
+      "id": "ra-5",
+      "roomId": "sky-penthouse",
+      "label": "Kinh toan canh"
+    },
+    {
+      "id": "ra-6",
+      "roomId": "studio",
+      "label": "Layout mo"
+    }
+  ],
+  "room_relations": [
+    {
+      "id": "rr-1",
+      "roomId": "ocean-suite",
+      "relatedRoomId": "garden-deluxe"
+    },
+    {
+      "id": "rr-2",
+      "roomId": "ocean-suite",
+      "relatedRoomId": "sky-penthouse"
+    },
+    {
+      "id": "rr-3",
+      "roomId": "garden-villa",
+      "relatedRoomId": "ocean-suite"
+    },
+    {
+      "id": "rr-4",
+      "roomId": "studio",
+      "relatedRoomId": "harbour"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "vio-9001",
+      "roomId": "ocean-suite",
+      "roomName": "Suite Huong bien",
+      "userId": "usr-guest-1",
+      "customerId": "c1",
+      "customerName": "Nguyen Minh An",
+      "checkIn": "2026-05-20",
+      "checkOut": "2026-05-23",
+      "guests": 2,
+      "totalPrice": 14400000,
+      "totalVnd": 14400000,
+      "status": "confirmed",
+      "createdAt": "2026-05-10T10:00:00Z",
+      "preferencesNote": "Late check-in"
+    },
+    {
+      "id": "vio-9002",
+      "roomId": "garden-villa",
+      "roomName": "Villa Vuon",
+      "userId": "usr-guest-2",
+      "customerId": "c2",
+      "customerName": "Tran Hai Dang",
+      "checkIn": "2026-05-18",
+      "checkOut": "2026-05-22",
+      "guests": 4,
+      "totalPrice": 32800000,
+      "totalVnd": 32800000,
+      "status": "checked-in",
+      "createdAt": "2026-05-08T08:15:00Z"
+    },
+    {
+      "id": "vio-9003",
+      "roomId": "studio",
+      "roomName": "Studio Signature",
+      "userId": "usr-guest-3",
+      "customerId": "c3",
+      "customerName": "Le Thu Ha",
+      "checkIn": "2026-05-25",
+      "checkOut": "2026-05-26",
+      "guests": 1,
+      "totalPrice": 2400000,
+      "totalVnd": 2400000,
+      "status": "pending",
+      "createdAt": "2026-05-15T11:20:00Z"
+    },
+    {
+      "id": "vio-9004",
+      "roomId": "harbour",
+      "roomName": "Phong Cang",
+      "userId": "usr-guest-1",
+      "customerId": "c1",
+      "customerName": "Pham Quoc Bao",
+      "checkIn": "2026-04-01",
+      "checkOut": "2026-04-03",
+      "guests": 2,
+      "totalPrice": 5800000,
+      "totalVnd": 5800000,
+      "status": "cancelled",
+      "createdAt": "2026-03-27T09:00:00Z"
+    },
+    {
+      "id": "vio-9005",
+      "roomId": "sky-penthouse",
+      "roomName": "Penthouse Troi",
+      "userId": "usr-guest-2",
+      "customerId": "c2",
+      "customerName": "Hoang Lan Chi",
+      "checkIn": "2026-05-16",
+      "checkOut": "2026-05-19",
+      "guests": 2,
+      "totalPrice": 37500000,
+      "totalVnd": 37500000,
+      "status": "reserved",
+      "createdAt": "2026-05-09T13:00:00Z"
+    }
+  ],
+  "booking_calendar": [
+    {
+      "id": "cb1",
+      "roomId": "r101",
+      "guest": "Nguyen A.",
+      "startDay": 0,
+      "endDay": 4,
+      "color": "bg-vio-navy/80"
+    },
+    {
+      "id": "cb2",
+      "roomId": "r201",
+      "guest": "Tran C.",
+      "startDay": 2,
+      "endDay": 7,
+      "color": "bg-vio-gold/70"
+    },
+    {
+      "id": "cb3",
+      "roomId": "r301",
+      "guest": "Pham D.",
+      "startDay": 5,
+      "endDay": 12,
+      "color": "bg-vio-navy/55"
+    }
+  ],
+  "calendar_settings": [
+    {
+      "id": "calendar-main",
+      "days": 21,
+      "startDate": "2026-05-01"
+    }
+  ],
+  "matrix_rooms": [
+    {
+      "id": "r101",
+      "floor": 1,
+      "code": "101",
+      "type": "Deluxe",
+      "status": "occupied",
+      "guestName": "Nguyen A."
+    },
+    {
+      "id": "r102",
+      "floor": 1,
+      "code": "102",
+      "type": "Deluxe",
+      "status": "available"
+    },
+    {
+      "id": "r103",
+      "floor": 1,
+      "code": "103",
+      "type": "Standard",
+      "status": "dirty"
+    },
+    {
+      "id": "r104",
+      "floor": 1,
+      "code": "104",
+      "type": "Standard",
+      "status": "reserved",
+      "guestName": "Le B."
+    },
+    {
+      "id": "r201",
+      "floor": 2,
+      "code": "201",
+      "type": "Suite",
+      "status": "occupied",
+      "guestName": "Tran C."
+    },
+    {
+      "id": "r202",
+      "floor": 2,
+      "code": "202",
+      "type": "Suite",
+      "status": "maintenance"
+    }
+  ],
+  "inventory_rooms": [
+    {
+      "id": "inv1",
+      "code": "101",
+      "floor": 1,
+      "type": "Deluxe",
+      "beds": 1,
+      "active": true
+    },
+    {
+      "id": "inv2",
+      "code": "102",
+      "floor": 1,
+      "type": "Deluxe",
+      "beds": 2,
+      "active": true
+    },
+    {
+      "id": "inv3",
+      "code": "201",
+      "floor": 2,
+      "type": "Suite",
+      "beds": 1,
+      "active": true
+    }
+  ],
+  "pricing_rules": [
+    {
+      "id": "p1",
+      "name": "Cuoi tuan +15%",
+      "type": "Thoi diem",
+      "adjustment": "+15%",
+      "active": true
+    },
+    {
+      "id": "p2",
+      "name": "Suite dai ngay -8%",
+      "type": "Hang phong",
+      "adjustment": "-8%",
+      "active": true
+    },
+    {
+      "id": "p3",
+      "name": "Le 30-4 +20%",
+      "type": "Mua",
+      "adjustment": "+20%",
+      "active": false
+    }
+  ],
+  "customers": [
+    {
+      "id": "c1",
+      "name": "Nguyen Lan",
+      "email": "lan@email.com",
+      "tier": "Gold",
+      "stays": 12
+    },
+    {
+      "id": "c2",
+      "name": "James Cole",
+      "email": "j.cole@email.com",
+      "tier": "Platinum",
+      "stays": 28
+    },
+    {
+      "id": "c3",
+      "name": "Mai Huong",
+      "email": "mh@email.com",
+      "tier": "Silver",
+      "stays": 4
+    }
+  ],
+  "staff": [
+    {
+      "id": "s1",
+      "name": "Do Van H.",
+      "role": "Quan ly",
+      "email": "dv.h@vio.local",
+      "department": "Van hanh"
+    },
+    {
+      "id": "s2",
+      "name": "Lisa Tran",
+      "role": "Le tan",
+      "email": "l.t@vio.local",
+      "department": "Tien sanh"
+    },
+    {
+      "id": "s3",
+      "name": "Minh Anh",
+      "role": "Housekeeping lead",
+      "email": "ma@vio.local",
+      "department": "Buong phong"
+    }
+  ],
+  "staff_roles": [
+    {
+      "id": "sr-1",
+      "key": "admin",
+      "name": "Administrator",
+      "permissions": [
+        "dashboard.read",
+        "bookings.write",
+        "rooms.write",
+        "pricing.write",
+        "staff.write"
+      ]
+    },
+    {
+      "id": "sr-2",
+      "key": "receptionist",
+      "name": "Receptionist",
+      "permissions": [
+        "dashboard.read",
+        "bookings.write",
+        "customers.write",
+        "calendar.write"
+      ]
+    },
+    {
+      "id": "sr-3",
+      "key": "housekeeping",
+      "name": "Housekeeping",
+      "permissions": [
+        "rooms.read",
+        "room-status.write"
+      ]
+    }
+  ],
+  "unassigned_guests": [
+    {
+      "id": "g1",
+      "name": "Hoang Minh"
+    },
+    {
+      "id": "g2",
+      "name": "Sarah Chen"
+    }
+  ],
+  "dashboard_stats": [
+    {
+      "id": "dashboard-main",
+      "roomCount": 48,
+      "occupancyPct": 72,
+      "revenueMonthVnd": 2847000000
+    }
+  ],
+  "revenue_chart": [
+    {
+      "id": "rev-1",
+      "name": "T2",
+      "vnd": 82000000
+    },
+    {
+      "id": "rev-2",
+      "name": "T3",
+      "vnd": 91000000
+    },
+    {
+      "id": "rev-3",
+      "name": "T4",
+      "vnd": 78000000
+    },
+    {
+      "id": "rev-4",
+      "name": "T5",
+      "vnd": 95000000
+    },
+    {
+      "id": "rev-5",
+      "name": "T6",
+      "vnd": 102000000
+    },
+    {
+      "id": "rev-6",
+      "name": "T7",
+      "vnd": 118000000
+    },
+    {
+      "id": "rev-7",
+      "name": "CN",
+      "vnd": 124000000
+    }
+  ],
+  "recent_bookings_admin": [
+    {
+      "id": "vio-9001",
+      "guest": "Nguyen Lan",
+      "room": "201",
+      "status": "confirmed",
+      "checkIn": "2026-05-20",
+      "totalVnd": 14500000
+    },
+    {
+      "id": "vio-9002",
+      "guest": "James Cole",
+      "room": "V-01",
+      "status": "checked-in",
+      "checkIn": "2026-05-18",
+      "totalVnd": 32800000
+    },
+    {
+      "id": "vio-9003",
+      "guest": "Mai Huong",
+      "room": "104",
+      "status": "pending",
+      "checkIn": "2026-05-25",
+      "totalVnd": 5200000
+    }
+  ]
 }
